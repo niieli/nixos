@@ -152,6 +152,7 @@ mission-center
 (python313.withPackages (ps: [ps.dbus-next]))
 clang
 vscodium
+oh-my-git
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
