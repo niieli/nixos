@@ -153,6 +153,7 @@ mission-center
 clang
 vscodium
 oh-my-git
+usbutils
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
