@@ -154,6 +154,8 @@ clang
 vscodium
 oh-my-git
 usbutils
+thunderbird
+whatsapp-electron
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
