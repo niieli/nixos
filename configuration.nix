@@ -125,6 +125,8 @@
     # Other general flags if available can be set here.
   };
 
+  programs.kdeconnect.enable = true;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
