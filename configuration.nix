@@ -48,6 +48,7 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
   #services.blueman.enable = true;
+  services.hardware.bolt.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -154,11 +155,13 @@ wine
 mission-center
 (python313.withPackages (ps: [ps.dbus-next]))
 clang
+clang-tools
 vscodium
 oh-my-git
 usbutils
 thunderbird
 whatsapp-electron
+bolt
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
