@@ -162,6 +162,7 @@ usbutils
 thunderbird
 whatsapp-electron
 bolt
+inputs.spotifast.packages."${stdenv.hostPlatform.system}".default
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
