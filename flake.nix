@@ -8,10 +8,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
-    spotifast = {
-      url = "github:crmne/spotifast";
-    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {

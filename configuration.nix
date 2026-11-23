@@ -147,7 +147,6 @@ spotify
 libreoffice
 fastfetch
 kitty
-jetbrains-toolbox
 zsh
 git
 nh
@@ -162,8 +161,10 @@ usbutils
 thunderbird
 whatsapp-electron
 bolt
-inputs.spotifast.packages."${stdenv.hostPlatform.system}".default
-  ];
+clion
+rider
+pycharm
+];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
