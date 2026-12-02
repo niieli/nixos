@@ -26,4 +26,8 @@
       ps.dbus-next
     ]))
   ];
+
+  programs.kitty.extraConfig = ''
+    include current-theme.conf
+  '';
 }

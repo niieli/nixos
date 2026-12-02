@@ -13,6 +13,8 @@
     useGlobalPkgs = true;
     useUserPackages = true;
 
+    backupFileExtension = "backup";
+
     users.leon = import ../../home/leon/default.nix;
   };
 }
