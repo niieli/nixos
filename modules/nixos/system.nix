@@ -70,6 +70,7 @@
     wget
     usbutils
     nh
+    fastfetch
   ];
 
   system.stateVersion = "26.05";
