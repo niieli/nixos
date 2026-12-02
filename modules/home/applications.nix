@@ -8,6 +8,7 @@
     spotify
     thunderbird
     whatsapp-electron
+    tutanota-desktop
 
     # Office stuff
     libreoffice
