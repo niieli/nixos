@@ -23,6 +23,7 @@
         "workbench.iconTheme" = "material-icon-theme";
         "workbench.colorTheme" = "Catppuccin Mocha";
         "window.newWindowProfile" = null;
+        "clangd.path" = "/etc/profiles/per-user/leon/bin/clangd";
         "clangd.arguments" = [
           "--background-index"
           "--clang-tidy"

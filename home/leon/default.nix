@@ -5,6 +5,7 @@
     ../../modules/home/shell.nix
     ../../modules/home/development.nix
     ../../modules/home/applications.nix
+    ../../modules/home/kitty.nix
   ];
 
   home.username = "leon";
@@ -23,10 +24,6 @@
       pull.rebase = false;
       core.editor = "codium --wait";
     };
-  };
-
-  programs.kitty = {
-    enable = true;
   };
 
   programs.home-manager.enable = true;
