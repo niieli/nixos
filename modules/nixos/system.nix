@@ -73,5 +73,7 @@
     fastfetch
   ];
 
+  xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
+
   system.stateVersion = "26.05";
 }
