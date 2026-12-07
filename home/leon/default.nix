@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
@@ -6,6 +6,11 @@
     ../../modules/home/development.nix
     ../../modules/home/applications.nix
     ../../modules/home/kitty.nix
+
+    ../../modules/home/desktop/noctalia.nix
+    ../../modules/home/desktop/umbriel.nix
+    inputs.noctalia.homeModules.default
+    inputs.umbriel.homeModules.default
   ];
 
   home.username = "leon";

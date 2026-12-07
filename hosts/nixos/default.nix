@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports =
@@ -14,6 +14,10 @@
     useUserPackages = true;
 
     backupFileExtension = "backup";
+
+    extraSpecialArgs = {
+      inherit inputs;
+    };
 
     users.leon = import ../../home/leon/default.nix;
   };

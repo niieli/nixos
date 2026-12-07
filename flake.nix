@@ -8,6 +8,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {

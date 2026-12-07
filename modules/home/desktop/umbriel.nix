@@ -1,0 +1,101 @@
+{ ... }:
+
+{
+  programs.umbriel = {
+    enable = true;
+
+    settings = {
+      general = {
+        autostart = [ "noctalia" ];
+        show_cheatsheet = true;
+      };
+
+      layout = {
+        mode = "scrolling";
+        gap = 5;
+      };
+
+      input.keyboard.layout = "de";
+
+      keybinds = {
+        # Anwendungen
+        "Mod+Return" = "spawn kitty";
+        "Mod" = "spawn noctalia msg panel-toggle launcher";
+
+        # Fenster
+        "Mod+Q" = "window-close";
+        "Mod+H" = "window-focus-left";
+        "Mod+J" = "window-focus-down";
+        "Mod+K" = "window-focus-up";
+        "Mod+L" = "window-focus-right";
+
+        # Workspaces
+        "Mod+1" = "workspace-switch 1";
+        "Mod+2" = "workspace-switch 2";
+        "Mod+3" = "workspace-switch 3";
+        "Mod+4" = "workspace-switch 4";
+
+        # Fenster verschieben
+        "Mod+Shift+H" = "column-move-left";
+        "Mod+Shift+L" = "column-move-right";
+
+        # Layout und Übersicht
+        "Mod+F" = "window-toggle-fullscreen";
+        "Mod+T" = "window-toggle-floating";
+        "Mod+O" = "overview-toggle";
+
+        # Screenshot
+        "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
+
+        # Keybind-Übersicht
+        "Mod+Shift+Question" = "cheatsheet-toggle";
+
+        # Laptop Spezifisch                
+        # Lautstärke
+        "XF86AudioRaiseVolume" = {
+          action = "spawn noctalia msg volume-up";
+          allow_when_locked = true;
+        };
+
+        "XF86AudioLowerVolume" = {
+          action = "spawn noctalia msg volume-down";
+          allow_when_locked = true;
+        };
+
+        "XF86AudioMute" = {
+          action = "spawn noctalia msg volume-mute";
+          allow_when_locked = true;
+          repeat = false;
+        };
+
+        # Mikrofon
+        "XF86AudioMicMute" = {
+          action = "spawn noctalia msg mic-mute";
+          allow_when_locked = true;
+          repeat = false;
+        };
+
+        # Bildschirmhelligkeit
+        "XF86MonBrightnessUp" = {
+          action = "spawn noctalia msg brightness-up";
+          allow_when_locked = true;
+        };
+
+        "XF86MonBrightnessDown" = {
+          action = "spawn noctalia msg brightness-down";
+          allow_when_locked = true;
+        };
+
+        # Mediensteuerung
+        "XF86AudioPlay" = {
+          action = "spawn noctalia msg media toggle";
+          repeat = false;
+        };
+
+        "XF86AudioPrev" = "spawn noctalia msg media previous";
+        "XF86AudioNext" = "spawn noctalia msg media next";
+
+      };
+    };
+  };
+}

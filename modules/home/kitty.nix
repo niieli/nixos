@@ -6,6 +6,7 @@
     settings = {
       confirm_os_window_close = 0;
       shell = "${pkgs.zsh}/bin/zsh";
+      #hide_window_decorations = "yes";
     };
 
     extraConfig = ''
