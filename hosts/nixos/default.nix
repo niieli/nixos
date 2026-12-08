@@ -21,4 +21,10 @@
 
     users.leon = import ../../home/leon/default.nix;
   };
+
+  # If something happens ggs
+  nixpkgs.config.permittedInsecurePackages = [
+    "clion-2026.2.4.1"
+    "rider-2026.2.4"
+  ];
 }

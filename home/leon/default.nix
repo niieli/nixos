@@ -11,6 +11,7 @@
     ../../modules/home/desktop/umbriel.nix
     inputs.noctalia.homeModules.default
     inputs.umbriel.homeModules.default
+    inputs.luciole.homeModules.default
   ];
 
   home.username = "leon";

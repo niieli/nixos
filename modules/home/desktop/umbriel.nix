@@ -44,6 +44,12 @@
         "Mod+T" = "window-toggle-floating";
         "Mod+O" = "overview-toggle";
 
+        "Mod+E" = "spawn luciole";
+        "Mod+Alt+L" = "spawn noctalia msg session lock";
+
+        "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+        "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
+
         # Screenshot
         "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
 

@@ -1,10 +1,13 @@
 { config, pkgs, ... }:
 
 {
+  programs.luciole.enable = true;
+
   home.packages = with pkgs; [
     # Internetz
     librewolf
-    discord
+    #discord
+    vesktop
     spotify
     thunderbird
     whatsapp-electron
@@ -27,4 +30,5 @@
       ps.dbus-next
     ]))
   ];
+
 }

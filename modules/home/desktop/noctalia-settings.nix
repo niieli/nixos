@@ -1,0 +1,219 @@
+# Noctalia settings, mirrored from the GUI by the dmopp/settings-to-nix plugin
+# (/home/leon/.local/state/noctalia/settings.toml). Every export overwrites this file.
+#
+# This file is your backup: keep it somewhere safe, for example in git.
+#
+# To restore, run this as your user in the directory of this file:
+#   $(nix-build --no-out-link ./noctalia-settings.nix)/bin/noctalia-restore-settings
+# It replaces settings.toml (the old one is kept as settings.toml.bak-<time>).
+# Then restart Noctalia; it installs the plugins listed here again on startup.
+{ pkgs ? import <nixpkgs> { } }:
+let
+  settings = {
+    audio.spectrum_frame_rate = 120;
+    bar = {
+      default = {
+        background_opacity = 0.59999998658895493;
+        enabled = false;
+      };
+      left = {
+        background_opacity = 0.4999999888241291;
+        capsule_group = [
+          {
+            accordion = false;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "left-island";
+            members = [ "workspaces" ];
+            opacity = 0.60000002384185791;
+            padding = 8.0;
+            widget_spacing = 10;
+          }
+          {
+            accordion = false;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "middle-island";
+            members = [ "clock" ];
+            opacity = 0.80000001192092896;
+            padding = 8.0;
+            widget_spacing = 10;
+          }
+          {
+            accordion = false;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "right-island";
+            members = [
+              "network"
+              "bluetooth"
+              "volume"
+              "brightness"
+              "battery"
+              "notifications"
+              "tray"
+              "session"
+            ];
+            opacity = 0.60000002384185791;
+            padding = 8.0;
+            widget_spacing = 10;
+          }
+        ];
+        center = [ "audio_visualizer" "group:middle-island" "updates" ];
+        margin_edge = 6;
+        margin_ends = 12;
+        scale = 1.0500000081956387;
+        start = [ "launcher" "group:left-island" ];
+      };
+    };
+    config_version = 20;
+    control_center = {
+      shortcuts = [
+        {
+          type = "wifi";
+        }
+        {
+          type = "bluetooth";
+        }
+        {
+          type = "caffeine";
+        }
+        {
+          type = "notification";
+        }
+        {
+          type = "power_profile";
+        }
+        {
+          type = "dmopp/settings-to-nix:export";
+        }
+      ];
+      width = 860;
+    };
+    desktop_widgets = {
+      grid = {
+        cell_size = 16;
+        major_interval = 4;
+        visible = true;
+      };
+      schema_version = 2;
+      widget = { };
+      widget_order = [ ];
+    };
+    location.auto_locate = true;
+    lockscreen.grace_period_seconds = 60;
+    lockscreen_widgets = {
+      enabled = true;
+      grid = {
+        cell_size = 16;
+        major_interval = 4;
+        visible = true;
+      };
+      schema_version = 2;
+      widget = {
+        "lockscreen-login-box@eDP-1" = {
+          box_height = 196.0;
+          box_width = 810.0;
+          cx = 960.55010986328125;
+          cy = 879.8370361328125;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background_color = "surface_container";
+            background_opacity = 0.88;
+            background_radius = 12.0;
+            center_password_text = false;
+            input_opacity = 1.0;
+            input_radius = 6.0;
+            layout = "regular";
+            show_caps_lock = true;
+            show_keyboard_layout = true;
+            show_login_button = true;
+            show_media = true;
+            show_media_controls = true;
+            show_password_reveal = true;
+            show_session_buttons = true;
+            show_unlock_hint = true;
+            show_weather = true;
+          };
+          type = "login_box";
+        };
+        lockscreen-widget-0000000000000001 = {
+          box_height = 320.0;
+          box_width = 704.0;
+          cx = 960.0;
+          cy = 204.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background = false;
+            clock_style = "digital";
+            color = "on_surface_variant";
+            shadow = false;
+          };
+          type = "clock";
+        };
+      };
+      widget_order = [ "lockscreen-login-box@eDP-1" "lockscreen-widget-0000000000000001" ];
+    };
+    plugin_settings = {
+      "dmopp/nixos-updates".update_command = "update";
+      "dmopp/settings-to-nix".target_path = "/home/leon/etc/nixos/modules/home/desktop/noctalia-settings.nix";
+    };
+    plugins.enabled = [ "dmopp/nixos-updates" "dmopp/settings-to-nix" ];
+    shell = {
+      keyboard_layout.custom_labels.German = "de";
+      panel = {
+        control_center_position = "auto";
+        open_near_click_control_center = true;
+      };
+    };
+    theme = {
+      builtin = "Tokyo-Night";
+      community_palette = "Oxocarbon";
+      source = "builtin";
+      wallpaper_scheme = "m3-content";
+    };
+    widget.updates = {
+      hide_when_up_to_date = true;
+      highlight_color = "on_primary_container";
+      type = "dmopp/nixos-updates:updates";
+    };
+  };
+  settingsToml = (pkgs.formats.toml { }).generate "noctalia-settings.toml" settings;
+in
+(pkgs.writeShellScriptBin "noctalia-restore-settings" ''
+  set -eu
+  PATH=${pkgs.coreutils}/bin:$PATH
+  if [ -n "''${NOCTALIA_STATE_HOME:-}" ]; then
+    dir="$NOCTALIA_STATE_HOME/noctalia"
+  elif [ -n "''${XDG_STATE_HOME:-}" ]; then
+    dir="$XDG_STATE_HOME/noctalia"
+  else
+    dir="$HOME/.local/state/noctalia"
+  fi
+  mkdir -p "$dir"
+  if [ -e "$dir/settings.toml" ]; then
+    backup="$dir/settings.toml.bak-$(date +%Y%m%d-%H%M%S)"
+    cp "$dir/settings.toml" "$backup"
+    echo "Previous settings saved to $backup"
+  fi
+  tmp=$(mktemp "$dir/.settings.toml.XXXXXX")
+  cat ${settingsToml} > "$tmp"
+  chmod 644 "$tmp"
+  mv "$tmp" "$dir/settings.toml"
+  # Skip the first-run wizard; it would write its own choices over the restored ones.
+  touch "$dir/.setup-complete"
+  echo "Noctalia settings restored to $dir/settings.toml."
+  echo "Restart Noctalia so it installs the plugins from the restored settings."
+'') // { inherit settings; }

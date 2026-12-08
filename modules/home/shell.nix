@@ -19,6 +19,7 @@
       ll = "ls -lah";
       update = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       cleanup = "nh clean all";
+      update-flake = "cd /etc/nixos && nix flake update";
     };
 
     initContent = ''
