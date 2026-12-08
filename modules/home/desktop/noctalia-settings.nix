@@ -146,6 +146,19 @@ let
     location.auto_locate = true;
     lockscreen = {
       grace_period_seconds = 60;
+      transition = [
+        "crt"
+        "diamond"
+        "disc"
+        "golden"
+        "honeycomb"
+        "melt"
+        "pixel"
+        "stripes"
+        "vortex"
+        "wipe"
+        "zoom"
+      ];
       wallpaper = "/home/leon/Bilder/anime-anime-girls-2250868-wallhere.com.jpg";
     };
     lockscreen_widgets = {
@@ -199,7 +212,7 @@ let
             background = false;
             clock_style = "digital";
             color = "on_surface_variant";
-            shadow = false;
+            shadow = true;
           };
           type = "clock";
         };
