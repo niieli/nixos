@@ -7,7 +7,10 @@
       ../../modules/nixos/system.nix
       ../../modules/nixos/desktop.nix
       ../../modules/nixos/gaming.nix
+      inputs.umbriel.nixosModules.default
     ];
+
+  programs.umbriel.enable = true;
 
   home-manager = {
     useGlobalPkgs = true;

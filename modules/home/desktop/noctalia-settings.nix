@@ -38,7 +38,7 @@ let
             enabled = true;
             fill = "surface_container";
             id = "middle-island";
-            members = [ "clock" ];
+            members = [ "clock" "session" ];
             opacity = 0.80000001192092896;
             padding = 8.0;
             widget_spacing = 10;
@@ -64,13 +64,50 @@ let
             padding = 8.0;
             widget_spacing = 10;
           }
+          {
+            accordion = false;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "g1";
+            members = [ "session" "clock" "weather" "date" ];
+            opacity = 1.0;
+            padding = 6.0;
+          }
+          {
+            accordion = true;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "g2";
+            members = [ "audio_visualizer" "media" ];
+            opacity = 0.0;
+            padding = 6.0;
+          }
         ];
-        center = [ "audio_visualizer" "group:middle-island" "updates" ];
+        center = [ "taskbar" "updates_2" "group:g1" ];
+        end = [
+          "group:g2"
+          "tray"
+          "notifications"
+          "clipboard"
+          "network"
+          "bluetooth"
+          "volume"
+          "battery"
+        ];
         margin_edge = 6;
         margin_ends = 12;
         scale = 1.0500000081956387;
-        start = [ "launcher" "group:left-island" ];
+        start = [ "launcher" "group:left-island" "active_window" ];
       };
+      order = [ "left" "default" ];
+    };
+    bluetooth = {
+      connect_when_enabled = true;
+      connection_notifications = true;
     };
     config_version = 20;
     control_center = {
@@ -107,7 +144,10 @@ let
       widget_order = [ ];
     };
     location.auto_locate = true;
-    lockscreen.grace_period_seconds = 60;
+    lockscreen = {
+      grace_period_seconds = 60;
+      wallpaper = "/home/leon/Bilder/anime-anime-girls-2250868-wallhere.com.jpg";
+    };
     lockscreen_widgets = {
       enabled = true;
       grid = {
@@ -169,6 +209,7 @@ let
     plugin_settings = {
       "dmopp/nixos-updates".update_command = "update";
       "dmopp/settings-to-nix".target_path = "/home/leon/etc/nixos/modules/home/desktop/noctalia-settings.nix";
+      "icefish/phone-operate".show_device_name = true;
     };
     plugins.enabled = [ "dmopp/nixos-updates" "dmopp/settings-to-nix" ];
     shell = {
@@ -177,6 +218,11 @@ let
         control_center_position = "auto";
         open_near_click_control_center = true;
       };
+      umbriel_audio_provider_enabled = true;
+      window_switcher = {
+        mru = true;
+        style = "compact";
+      };
     };
     theme = {
       builtin = "Tokyo-Night";
@@ -184,10 +230,42 @@ let
       source = "builtin";
       wallpaper_scheme = "m3-content";
     };
-    widget.updates = {
-      hide_when_up_to_date = true;
-      highlight_color = "on_primary_container";
-      type = "dmopp/nixos-updates:updates";
+    widget = {
+      active_window.title_scroll = "on_hover";
+      audio_visualizer = {
+        actions.left = "panel-open control-center media";
+        show_when_idle = true;
+      };
+      battery.hide_when_full = true;
+      clock.actions = {
+        left = "panel-toggle control-center start";
+        right = "panel-open control-center calendar";
+      };
+      launcher = {
+        custom_image = "/home/leon/Bilder/Icons/nix_rainbow.png";
+        custom_image_colorize = true;
+      };
+      media = {
+        art_size = 26;
+        rotate_album_art = true;
+        show_progress = true;
+        title_scroll = "always";
+      };
+      network.show_label = false;
+      session.anchor = true;
+      tray.drawer = true;
+      updates = {
+        hide_when_up_to_date = true;
+        highlight_color = "on_primary_container";
+        type = "dmopp/nixos-updates:updates";
+      };
+      updates_2 = {
+        hide_when_up_to_date = true;
+        highlight_color = "on_primary_container";
+        type = "dmopp/nixos-updates:updates";
+      };
+      volume.show_label = false;
+      weather.show_condition = false;
     };
   };
   settingsToml = (pkgs.formats.toml { }).generate "noctalia-settings.toml" settings;

@@ -21,6 +21,7 @@
         # Anwendungen
         "Mod+Return" = "spawn kitty";
         "Mod" = "spawn noctalia msg panel-toggle launcher";
+        "Mod+Comma" = "spawn noctalia msg settings-toggle";
 
         # Fenster
         "Mod+Q" = "window-close";
@@ -30,10 +31,10 @@
         "Mod+L" = "window-focus-right";
 
         # Workspaces
-        "Mod+1" = "workspace-switch 1";
-        "Mod+2" = "workspace-switch 2";
-        "Mod+3" = "workspace-switch 3";
-        "Mod+4" = "workspace-switch 4";
+        "Mod+1" = "workspace-switch --index 1";
+        "Mod+2" = "workspace-switch --index 2";
+        "Mod+3" = "workspace-switch --index 3";
+        "Mod+4" = "workspace-switch --index 4";
 
         # Fenster verschieben
         "Mod+Shift+H" = "column-move-left";
