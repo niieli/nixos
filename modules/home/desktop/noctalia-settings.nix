@@ -79,17 +79,30 @@ let
             accordion = true;
             accordion_direction = "end";
             border_width = 1.0;
-            enabled = true;
+            enabled = false;
             fill = "surface_container";
             id = "g2";
-            members = [ "audio_visualizer" "media" ];
+            members = [ "audio_visualizer" "bar_2" "media" ];
             opacity = 0.0;
+            padding = 6.0;
+          }
+          {
+            accordion = true;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "g3";
+            members = [ "media" "bar_3" ];
+            opacity = 1.0;
             padding = 6.0;
           }
         ];
         center = [ "taskbar" "updates_2" "group:g1" ];
         end = [
+          "group:g3"
           "group:g2"
+          "bar"
           "tray"
           "notifications"
           "clipboard"
@@ -204,6 +217,7 @@ let
           box_width = 704.0;
           cx = 960.0;
           cy = 204.0;
+          enabled = false;
           output = "eDP-1";
           placement_height = 1080.0;
           placement_width = 1920.0;
@@ -216,15 +230,55 @@ let
           };
           type = "clock";
         };
+        lockscreen-widget-0000000000000002 = {
+          box_height = 448.0;
+          box_width = 512.0;
+          cx = 960.0;
+          cy = 284.0;
+          output = "eDP-1";
+          placement_height = 1080.0;
+          placement_width = 1920.0;
+          rotation = 0.0;
+          settings = {
+            background = false;
+            dateStyle = "bubble";
+            dialStyle = "numbers";
+            showSeconds = true;
+            sides = 9;
+          };
+          type = "imkruma/cookie-clock:clock";
+        };
       };
-      widget_order = [ "lockscreen-login-box@eDP-1" "lockscreen-widget-0000000000000001" ];
+      widget_order = [
+        "lockscreen-login-box@eDP-1"
+        "lockscreen-widget-0000000000000001"
+        "lockscreen-widget-0000000000000002"
+      ];
     };
     plugin_settings = {
       "dmopp/nixos-updates".update_command = "update";
       "dmopp/settings-to-nix".target_path = "/home/leon/etc/nixos/modules/home/desktop/noctalia-settings.nix";
       "icefish/phone-operate".show_device_name = true;
+      "raycursive/discord-voice".discord_binary = "/etc/profiles/per-user/leon/bin/vesktop";
+      "yocraft/web-launcher" = {
+        icon_provider = "duckduckgo";
+        links = [
+          "YouTube|https://youtube.com"
+          "Tuta Mail | https://app.tuta.com/mail"
+          "GitHub|https://github.com"
+          "GitLab|https://gitlab.com"
+        ];
+      };
     };
-    plugins.enabled = [ "dmopp/nixos-updates" "dmopp/settings-to-nix" ];
+    plugins.enabled = [
+      "dmopp/nixos-updates"
+      "dmopp/settings-to-nix"
+      "noctalia/lyrics"
+      "raycursive/discord-voice"
+      "imkruma/cookie-clock"
+      "3dprogramin/vscode"
+      "yocraft/web-launcher"
+    ];
     shell = {
       keyboard_layout.custom_labels.German = "de";
       panel = {
@@ -249,6 +303,24 @@ let
         actions.left = "panel-open control-center media";
         show_when_idle = true;
       };
+      bar = {
+        hide_when_disconnected = true;
+        type = "raycursive/discord-voice:bar";
+      };
+      bar_2 = {
+        auto_size = true;
+        enable_scroll = false;
+        hide_when_idle = true;
+        max_width = 356;
+        show_glyph = false;
+        type = "noctalia/lyrics:bar";
+        width = 100;
+      };
+      bar_3 = {
+        actions.left = "panel-open control-center media";
+        display_mode = "lyrics";
+        type = "noctalia/lyrics:bar";
+      };
       battery.hide_when_full = true;
       clock.actions = {
         left = "panel-toggle control-center start";
@@ -259,14 +331,16 @@ let
         custom_image_colorize = true;
       };
       media = {
+        album_art_only = true;
         art_size = 26;
-        rotate_album_art = true;
+        hide_when_no_media = true;
+        rotate_album_art = false;
         show_progress = true;
         title_scroll = "always";
       };
       network.show_label = false;
       session.anchor = true;
-      tray.drawer = true;
+      tray.drawer = false;
       updates = {
         hide_when_up_to_date = true;
         highlight_color = "on_primary_container";
