@@ -31,4 +31,22 @@
     ]))
   ];
 
+  # Fix Tuta not launching via Noctalia Launcher
+  xdg.desktopEntries.tuta = {
+    name = "Tuta";
+    comment = "Secure Email";
+    exec = "tutanota-desktop --password-store=gnome-libsecret %U";
+    icon = "tutanota-desktop";
+    terminal = false;
+    type = "Application";
+    categories = [ "Network" ];
+    mimeType = [ "x-scheme-handler/mailto" ];
+  };
+
+  # Hide the broken Tuta desktop (the one that doesnt launch)
+  xdg.desktopEntries.tutanota-desktop = {
+    name = "Tuta";
+    noDisplay = true;
+  };
+
 }

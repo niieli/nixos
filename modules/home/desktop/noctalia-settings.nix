@@ -114,7 +114,14 @@ let
         margin_edge = 6;
         margin_ends = 12;
         scale = 1.0500000081956387;
-        start = [ "launcher" "group:left-island" "active_window" ];
+        start = [
+          "launcher"
+          "group:left-island"
+          "spacer_3"
+          "todo"
+          "spacer_2"
+          "active_window"
+        ];
       };
       order = [ "left" "default" ];
     };
@@ -278,6 +285,7 @@ let
       "imkruma/cookie-clock"
       "3dprogramin/vscode"
       "yocraft/web-launcher"
+      "nightwatch75/todo"
     ];
     shell = {
       keyboard_layout.custom_labels.German = "de";
@@ -298,7 +306,12 @@ let
       wallpaper_scheme = "m3-content";
     };
     widget = {
-      active_window.title_scroll = "on_hover";
+      active_window = {
+        empty_label = "Nichts";
+        max_length = 210;
+        show_empty_label = true;
+        title_scroll = "on_hover";
+      };
       audio_visualizer = {
         actions.left = "panel-open control-center media";
         show_when_idle = true;
@@ -340,6 +353,12 @@ let
       };
       network.show_label = false;
       session.anchor = true;
+      spacer_2.type = "spacer";
+      spacer_3 = {
+        length = 14;
+        type = "spacer";
+      };
+      todo.type = "nightwatch75/todo:todo";
       tray.drawer = false;
       updates = {
         hide_when_up_to_date = true;
