@@ -6,7 +6,10 @@
 
     settings = {
       general = {
-        autostart = [ "noctalia" ];
+        autostart = [ 
+          "noctalia"
+          "tutanota-desktop --password-store=gnome-libsecret"
+          ];
         show_cheatsheet = true;
       };
 
