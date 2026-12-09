@@ -17,6 +17,7 @@
         jnoortheen.nix-ide
         pkief.material-icon-theme
         llvm-vs-code-extensions.vscode-clangd
+        #illixion.vscode-vibrancy-continued
       ];
 
       userSettings = {
@@ -28,6 +29,8 @@
           "--background-index"
           "--clang-tidy"
         ];
+        #"vscode_vibrancy.type" = "transparent";
+        #"vscode_vibrancy.opacity" = 0.85; 
       };
     };
   };

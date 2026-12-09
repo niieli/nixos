@@ -314,6 +314,7 @@ let
       "nightwatch75/todo"
       "thaer99ob/default-apps"
       "icefish/phone-connect"
+      "knyrps/nix-search"
     ];
     shell = {
       keyboard_layout.custom_labels.German = "de";
@@ -321,6 +322,7 @@ let
         control_center_position = "auto";
         open_near_click_control_center = true;
       };
+      screenshot.directory = "/home/leon/Bilder/Screenshots";
       umbriel_audio_provider_enabled = true;
       window_switcher = {
         mru = true;

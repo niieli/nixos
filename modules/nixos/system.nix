@@ -66,7 +66,7 @@
   };
 
   programs.zsh.enable = true;
-  programs.firefox.enable = true;
+  programs.firefox.enable = false;
   programs.kdeconnect.enable = true;
 
   # Allow unfree packages
@@ -82,6 +82,8 @@
     nh
     fastfetch
     glib
+    nix-search-tv
+    fzf
   ];
 
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
