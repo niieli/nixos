@@ -98,7 +98,7 @@ let
             padding = 6.0;
           }
         ];
-        center = [ "taskbar" "updates_2" "group:g1" ];
+        center = [ "taskbar" "updates" "group:g1" "bar_4" ];
         end = [
           "group:g3"
           "group:g2"
@@ -129,8 +129,46 @@ let
       connect_when_enabled = true;
       connection_notifications = true;
     };
+    calendar = {
+      account = {
+        arzt = {
+          color = "#F0230B";
+          name = "Arzt";
+          path = "/home/leon/Dokumente/LocalCalendar/Arzt";
+          type = "vdir";
+        };
+        geburtstage = {
+          color = "#F0900B";
+          name = "Geburtstage";
+          path = "/home/leon/Dokumente/LocalCalendar/Geburtstage";
+          type = "vdir";
+        };
+        local_calendar = {
+          name = "Privat";
+          path = "/home/leon/Dokumente/LocalCalendar/Privat";
+          type = "vdir";
+        };
+        therapy = {
+          color = "#7928B1";
+          name = "Therapie";
+          path = "/home/leon/Dokumente/LocalCalendar/Therapie";
+          type = "vdir";
+        };
+        uni = {
+          color = "primary_container";
+          name = "Uni";
+          path = "/home/leon/Dokumente/LocalCalendar/Uni";
+          type = "vdir";
+        };
+      };
+      enabled = true;
+    };
     config_version = 20;
     control_center = {
+      calendar = {
+        show_events_location = true;
+        show_week_numbers = true;
+      };
       shortcuts = [
         {
           type = "wifi";
@@ -165,20 +203,8 @@ let
     };
     location.auto_locate = true;
     lockscreen = {
-      grace_period_seconds = 60;
-      transition = [
-        "crt"
-        "diamond"
-        "disc"
-        "golden"
-        "honeycomb"
-        "melt"
-        "pixel"
-        "stripes"
-        "vortex"
-        "wipe"
-        "zoom"
-      ];
+      grace_period_seconds = 10;
+      transition = [ "diamond" "honeycomb" "melt" ];
       wallpaper = "/home/leon/Bilder/anime-anime-girls-2250868-wallhere.com.jpg";
     };
     lockscreen_widgets = {
@@ -286,6 +312,8 @@ let
       "3dprogramin/vscode"
       "yocraft/web-launcher"
       "nightwatch75/todo"
+      "thaer99ob/default-apps"
+      "icefish/phone-connect"
     ];
     shell = {
       keyboard_layout.custom_labels.German = "de";
@@ -309,7 +337,7 @@ let
       active_window = {
         empty_label = "Nichts";
         max_length = 210;
-        show_empty_label = true;
+        show_empty_label = false;
         title_scroll = "on_hover";
       };
       audio_visualizer = {
@@ -334,6 +362,7 @@ let
         display_mode = "lyrics";
         type = "noctalia/lyrics:bar";
       };
+      bar_4.type = "icefish/phone-connect:bar";
       battery.hide_when_full = true;
       clock.actions = {
         left = "panel-toggle control-center start";

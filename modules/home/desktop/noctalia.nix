@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   noctaliaSettings = import ./noctalia-settings.nix {
@@ -8,6 +8,17 @@ in
 {
   programs.noctalia = {
     enable = true;
-    settings = noctaliaSettings.settings;
+    settings = lib.recursiveUpdate noctaliaSettings.settings {
+      bar = {
+        order = [ "left" ];
+        default.enabled = false;
+
+        left.center = [
+          "taskbar"
+          "updates"
+          "group:g1"
+        ];
+      };
+    };
   };
 }

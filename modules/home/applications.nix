@@ -3,6 +3,8 @@
 {
   programs.luciole.enable = true;
 
+  services.kdeconnect.enable = true;
+
   home.packages = with pkgs; [
     # Internetz
     librewolf
@@ -18,6 +20,9 @@
     mission-center
     kdePackages.kate
     kdePackages.dragon
+    kdePackages.kwallet
+    kdePackages.kwalletmanager
+    kdePackages.gwenview
 
     # IDEs
     clion

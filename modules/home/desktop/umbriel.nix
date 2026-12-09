@@ -1,6 +1,12 @@
 { ... }:
 
 {
+  systemd.user.targets.graphical-session = {
+    Unit = {
+      Wants = [ "plasma-kwallet-pam.service" ];
+    };
+  };
+  
   programs.umbriel = {
     enable = true;
 

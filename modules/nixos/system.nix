@@ -81,6 +81,7 @@
     usbutils
     nh
     fastfetch
+    glib
   ];
 
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
