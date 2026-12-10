@@ -332,8 +332,43 @@ let
     theme = {
       builtin = "Tokyo-Night";
       community_palette = "Oxocarbon";
-      source = "builtin";
-      wallpaper_scheme = "m3-content";
+      mode = "dark";
+      templates = {
+        builtin_ids = [ "kitty" "luciole" "umbriel" ];
+        community_ids = [ "discord" "vscode" "steam" "obs" "thunderbird" ];
+      };
+      wallpaper_scheme = "soft";
+    };
+    wallpaper = {
+      directory = "/home/leon/Bilder/Wallpapers";
+      favorite = [
+        {
+          builtin_palette = "Tokyo-Night";
+          palette_source = "builtin";
+          path = "/home/leon/Bilder/Wallpapers/wallhaven-1qleqg.png";
+          theme_mode = "dark";
+        }
+        {
+          path = "/home/leon/Bilder/Wallpapers/wallhaven-1qodm3.png";
+        }
+        {
+          path = "/home/leon/Bilder/Wallpapers/anime-anime-girls-2250868-wallhere.com.jpg";
+        }
+        {
+          builtin_palette = "Tokyo-Night";
+          palette_source = "builtin";
+          path = "/home/leon/Bilder/Wallpapers/wallhaven-1qllv3.png";
+          theme_mode = "dark";
+        }
+        {
+          builtin_palette = "Tokyo-Night";
+          palette_source = "builtin";
+          path = "/home/leon/Bilder/Wallpapers/wallhaven-mlrk29.jpg";
+          theme_mode = "dark";
+        }
+      ];
+      transition = [ "diamond" "honeycomb" "vortex" ];
+      transition_on_startup = true;
     };
     widget = {
       active_window = {

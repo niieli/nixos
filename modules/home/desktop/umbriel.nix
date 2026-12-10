@@ -31,6 +31,7 @@
         "Mod+Return" = "spawn kitty";
         "Mod" = "spawn noctalia msg panel-toggle launcher";
         "Mod+Comma" = "spawn noctalia msg settings-toggle";
+        "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
 
         # Fenster
         "Mod+Q" = "window-close";
@@ -39,18 +40,31 @@
         "Mod+K" = "window-focus-up";
         "Mod+L" = "window-focus-right";
 
+        "Mod+R" = "window-cycle-primary-extent";
+        "Mod+Shift+R" = "window-cycle-primary-extent-back";
+        "Mod+Minus" = "window-modify-primary-extent -0.02";
+        "Mod+Plus" = "window-modify-primary-extent +0.02";
+        "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
+        "Mod+Ctrl+Plus" = "window-modify-secondary-extent +0.02";
+
         # Workspaces
         "Mod+1" = "workspace-switch --index 1";
         "Mod+2" = "workspace-switch --index 2";
         "Mod+3" = "workspace-switch --index 3";
         "Mod+4" = "workspace-switch --index 4";
 
+        "Mod+Shift+1" = "window-move-to-workspace --index 1";
+        "Mod+Shift+2" = "window-move-to-workspace --index 2";
+        "Mod+Shift+3" = "window-move-to-workspace --index 3";
+        "Mod+Shift+4" = "window-move-to-workspace --index 4";
+
         # Fenster verschieben
         "Mod+Shift+H" = "column-move-left";
         "Mod+Shift+L" = "column-move-right";
 
         # Layout und Übersicht
-        "Mod+F" = "window-toggle-fullscreen";
+        "Mod+Shift+F" = "window-toggle-fullscreen";
+        "Mod+F" = "window-toggle-maximize";
         "Mod+T" = "window-toggle-floating";
         "Mod+O" = "overview-toggle";
 
