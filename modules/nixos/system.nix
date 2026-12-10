@@ -75,6 +75,10 @@
   # Flatpak
   services.flatpak.enable = true;
 
+  services.gvfs.enable = true;
+
+  security.polkit.enablePkexecWrapper = true;
+
   # System packages
   environment.systemPackages = with pkgs; [
     wget
@@ -84,6 +88,7 @@
     glib
     nix-search-tv
     fzf
+    polkit
   ];
 
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];

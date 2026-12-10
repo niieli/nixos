@@ -317,12 +317,15 @@ let
       "knyrps/nix-search"
     ];
     shell = {
+      greeter_sync.auto_sync = true;
       keyboard_layout.custom_labels.German = "de";
       panel = {
         control_center_position = "auto";
         open_near_click_control_center = true;
       };
+      polkit_agent = true;
       screenshot.directory = "/home/leon/Bilder/Screenshots";
+      settings_window_translucent = true;
       umbriel_audio_provider_enabled = true;
       window_switcher = {
         mru = true;
@@ -335,7 +338,15 @@ let
       mode = "dark";
       templates = {
         builtin_ids = [ "kitty" "luciole" "umbriel" ];
-        community_ids = [ "discord" "vscode" "steam" "obs" "thunderbird" ];
+        community_ids = [
+          "discord"
+          "vscode"
+          "prismlauncher"
+          "steam"
+          "fastfetch"
+          "obs"
+          "thunderbird"
+        ];
       };
       wallpaper_scheme = "soft";
     };
@@ -368,7 +379,7 @@ let
         }
       ];
       transition = [ "diamond" "honeycomb" "vortex" ];
-      transition_on_startup = true;
+      transition_on_startup = false;
     };
     widget = {
       active_window = {
