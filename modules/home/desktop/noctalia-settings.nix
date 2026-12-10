@@ -203,9 +203,10 @@ let
     };
     location.auto_locate = true;
     lockscreen = {
+      blur_intensity = 0.24999999441206455;
       grace_period_seconds = 10;
       transition = [ "diamond" "honeycomb" "melt" ];
-      wallpaper = "/home/leon/Bilder/anime-anime-girls-2250868-wallhere.com.jpg";
+      wallpaper = "/home/leon/Bilder/Wallpapers/wallhaven-d6drqj.png";
     };
     lockscreen_widgets = {
       enabled = true;

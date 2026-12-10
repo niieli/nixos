@@ -79,6 +79,11 @@
 
   security.polkit.enablePkexecWrapper = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   # System packages
   environment.systemPackages = with pkgs; [
     wget
