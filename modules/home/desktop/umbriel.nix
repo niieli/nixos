@@ -32,6 +32,7 @@
         "Mod" = "spawn noctalia msg panel-toggle launcher";
         "Mod+Comma" = "spawn noctalia msg settings-toggle";
         "Mod+V" = "spawn noctalia msg panel-toggle clipboard";
+        "Mod+Escape" = "spawn noctalia msg panel-toggle session";
 
         # Fenster
         "Mod+Q" = "window-close";
