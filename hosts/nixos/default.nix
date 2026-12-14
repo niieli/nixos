@@ -7,7 +7,9 @@
       ../../modules/nixos/system.nix
       ../../modules/nixos/desktop.nix
       ../../modules/nixos/gaming.nix
+      ../../modules/nixos/flatpak.nix
       inputs.umbriel.nixosModules.default
+      inputs.nix-flatpak.nixosModules.nix-flatpak
     ];
 
   programs.umbriel.enable = true;
