@@ -17,7 +17,8 @@
         jnoortheen.nix-ide
         pkief.material-icon-theme
         llvm-vs-code-extensions.vscode-clangd
-        #illixion.vscode-vibrancy-continued
+        #illixion.vscode-vibrancy-continued #Funktioniert irgendwie nicht :/
+        saoudrizwan.claude-dev #Für Uni
       ];
 
       userSettings = {

@@ -18,9 +18,32 @@ let
       };
       left = {
         background_opacity = 0.4999999888241291;
+        capsule_group = [
+          {
+            accordion = false;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "g1";
+            members = [ "session" "clock" "weather" "date" ];
+            opacity = 0.5;
+            padding = 6.0;
+          }
+          {
+            accordion = true;
+            accordion_direction = "end";
+            border_width = 1.0;
+            enabled = true;
+            fill = "surface_container";
+            id = "g2";
+            members = [ "media" "bar_5" ];
+            opacity = 1.0;
+            padding = 6.0;
+          }
+        ];
         center = [ "taskbar" "updates" "group:g1" "bar_4" ];
         end = [
-          "group:g3"
           "group:g2"
           "bar"
           "tray"
@@ -34,14 +57,7 @@ let
         margin_edge = 6;
         margin_ends = 12;
         scale = 1.0500000081956387;
-        start = [
-          "launcher"
-          "group:left-island"
-          "spacer_3"
-          "todo"
-          "spacer_2"
-          "active_window"
-        ];
+        start = [ "launcher" "workspaces" "spacer_3" "todo" "spacer_2" "active_window" ];
       };
       order = [ "left" "default" ];
     };
@@ -359,6 +375,11 @@ let
         type = "noctalia/lyrics:bar";
       };
       bar_4.type = "icefish/phone-connect:bar";
+      bar_5 = {
+        display_mode = "lyrics";
+        enable_scroll = false;
+        type = "noctalia/lyrics:bar";
+      };
       battery.hide_when_full = true;
       clock.actions = {
         left = "panel-toggle control-center start";
@@ -369,7 +390,9 @@ let
         custom_image_colorize = true;
       };
       media = {
+        album_art_only = true;
         art_size = 26;
+        hide_when_no_media = true;
         show_progress = true;
         title_scroll = "always";
       };
@@ -394,6 +417,7 @@ let
       };
       volume.show_label = false;
       weather.show_condition = false;
+      workspaces.capsule = true;
     };
   };
   settingsToml = (pkgs.formats.toml { }).generate "noctalia-settings.toml" settings;
