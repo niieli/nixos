@@ -14,6 +14,8 @@
     luciole.url = "github:noctalia-dev/luciole";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    nixcord.url = "github:4evy/nixcord";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {

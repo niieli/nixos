@@ -12,6 +12,7 @@
     inputs.noctalia.homeModules.default
     inputs.umbriel.homeModules.default
     inputs.luciole.homeModules.default
+    inputs.nixcord.homeModules.nixcord
   ];
 
   home.username = "leon";

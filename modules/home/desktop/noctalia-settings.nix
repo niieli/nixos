@@ -282,7 +282,10 @@ let
     shell = {
       greeter_sync.auto_sync = true;
       keyboard_layout.custom_labels.German = "de";
-      launcher.sort_by_usage = false;
+      launcher = {
+        pinned = [ "tuta" ];
+        sort_by_usage = false;
+      };
       panel = {
         control_center_position = "auto";
         open_near_click_control_center = true;
