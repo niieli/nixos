@@ -9,16 +9,10 @@ in
   programs.noctalia = {
     enable = true;
     settings = lib.recursiveUpdate noctaliaSettings.settings {
-      bar = {
-        order = [ "left" ];
-        default.enabled = false;
-
-        left.center = [
-          "taskbar"
-          "updates"
-          "group:g1"
-        ];
-      };
+      # bar = {
+      #   order = [ "left" ];
+      #   default.enabled = false;
+      # };
     };
   };
 }

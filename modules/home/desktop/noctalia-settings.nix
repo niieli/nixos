@@ -13,7 +13,7 @@ let
     audio.spectrum_frame_rate = 120;
     bar = {
       default = {
-        background_opacity = 0.59999998658895493;
+        background_opacity = 0.5999999865889549;
         enabled = false;
       };
       left = {
@@ -42,7 +42,7 @@ let
             padding = 6.0;
           }
         ];
-        center = [ "taskbar" "updates" "group:g1" "bar_4" ];
+        center = [ "taskbar" "updates" "group:g1" "bar_7" ];
         end = [
           "group:g2"
           "bar"
@@ -56,7 +56,7 @@ let
         ];
         margin_edge = 6;
         margin_ends = 12;
-        scale = 1.0500000081956387;
+        scale = 1.0500000081956389;
         start = [ "launcher" "workspaces" "spacer_3" "todo" "spacer_2" "active_window" ];
       };
       order = [ "left" "default" ];
@@ -176,7 +176,7 @@ let
         "lockscreen-login-box@eDP-1" = {
           box_height = 196.0;
           box_width = 810.0;
-          cx = 960.55010986328125;
+          cx = 960.5501098632812;
           cy = 879.8370361328125;
           output = "eDP-1";
           placement_height = 1080.0;
@@ -267,7 +267,6 @@ let
     };
     plugins.enabled = [
       "dmopp/nixos-updates"
-      "dmopp/settings-to-nix"
       "noctalia/lyrics"
       "raycursive/discord-voice"
       "imkruma/cookie-clock"
@@ -278,6 +277,7 @@ let
       "icefish/phone-connect"
       "knyrps/nix-search"
       "noctalia/bitwarden"
+      "dmopp/settings-to-nix"
     ];
     shell = {
       greeter_sync.auto_sync = true;
@@ -381,6 +381,8 @@ let
         enable_scroll = false;
         type = "noctalia/lyrics:bar";
       };
+      bar_6.type = "icefish/phone-connect:bar";
+      bar_7.type = "icefish/phone-connect:bar";
       battery.hide_when_full = true;
       clock.actions = {
         left = "panel-toggle control-center start";
