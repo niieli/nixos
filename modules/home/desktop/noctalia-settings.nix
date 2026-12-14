@@ -18,86 +18,6 @@ let
       };
       left = {
         background_opacity = 0.4999999888241291;
-        capsule_group = [
-          {
-            accordion = false;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = true;
-            fill = "surface_container";
-            id = "left-island";
-            members = [ "workspaces" ];
-            opacity = 0.60000002384185791;
-            padding = 8.0;
-            widget_spacing = 10;
-          }
-          {
-            accordion = false;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = true;
-            fill = "surface_container";
-            id = "middle-island";
-            members = [ "clock" "session" ];
-            opacity = 0.80000001192092896;
-            padding = 8.0;
-            widget_spacing = 10;
-          }
-          {
-            accordion = false;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = true;
-            fill = "surface_container";
-            id = "right-island";
-            members = [
-              "network"
-              "bluetooth"
-              "volume"
-              "brightness"
-              "battery"
-              "notifications"
-              "tray"
-              "session"
-            ];
-            opacity = 0.60000002384185791;
-            padding = 8.0;
-            widget_spacing = 10;
-          }
-          {
-            accordion = false;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = true;
-            fill = "surface_container";
-            id = "g1";
-            members = [ "session" "clock" "weather" "date" ];
-            opacity = 1.0;
-            padding = 6.0;
-          }
-          {
-            accordion = true;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = false;
-            fill = "surface_container";
-            id = "g2";
-            members = [ "audio_visualizer" "bar_2" "media" ];
-            opacity = 0.0;
-            padding = 6.0;
-          }
-          {
-            accordion = true;
-            accordion_direction = "end";
-            border_width = 1.0;
-            enabled = true;
-            fill = "surface_container";
-            id = "g3";
-            members = [ "media" "bar_3" ];
-            opacity = 1.0;
-            padding = 6.0;
-          }
-        ];
         center = [ "taskbar" "updates" "group:g1" "bar_4" ];
         end = [
           "group:g3"
@@ -449,10 +369,7 @@ let
         custom_image_colorize = true;
       };
       media = {
-        album_art_only = true;
         art_size = 26;
-        hide_when_no_media = true;
-        rotate_album_art = false;
         show_progress = true;
         title_scroll = "always";
       };
