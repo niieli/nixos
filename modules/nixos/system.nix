@@ -84,6 +84,8 @@
     binfmt = true;
   };
 
+  programs.nix-ld.enable = true;
+
   # System packages
   environment.systemPackages = with pkgs; [
     wget

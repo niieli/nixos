@@ -201,10 +201,30 @@ let
       widget = { };
       widget_order = [ ];
     };
+    idle = {
+      behavior = {
+        lock = {
+          action = "lock";
+          enabled = true;
+          timeout = 60.0;
+        };
+        lock-and-suspend = {
+          action = "lock_and_suspend";
+          enabled = true;
+          timeout = 500.0;
+        };
+        screen-off = {
+          action = "screen_off";
+          enabled = true;
+          timeout = 180.0;
+        };
+      };
+      behavior_order = [ "lock" "screen-off" "lock-and-suspend" ];
+    };
     location.auto_locate = true;
     lockscreen = {
       blur_intensity = 0.24999999441206455;
-      grace_period_seconds = 10;
+      grace_period_seconds = 60;
       transition = [ "diamond" "honeycomb" "melt" ];
       wallpaper = "/home/leon/Bilder/Wallpapers/wallhaven-d6drqj.png";
     };
@@ -290,9 +310,14 @@ let
       ];
     };
     plugin_settings = {
-      "dmopp/nixos-updates".update_command = "update";
+      "dmopp/nixos-updates".update_command = "update-flake";
       "dmopp/settings-to-nix".target_path = "/home/leon/etc/nixos/modules/home/desktop/noctalia-settings.nix";
       "icefish/phone-operate".show_device_name = true;
+      "muhammadessam/network-control" = {
+        panel_open_near_click = true;
+        panel_placement = "attached";
+      };
+      "noctalia/bitwarden".server_url = "https://vault.bitwarden.eu";
       "raycursive/discord-voice".discord_binary = "/etc/profiles/per-user/leon/bin/vesktop";
       "yocraft/web-launcher" = {
         icon_provider = "duckduckgo";
@@ -316,10 +341,12 @@ let
       "thaer99ob/default-apps"
       "icefish/phone-connect"
       "knyrps/nix-search"
+      "noctalia/bitwarden"
     ];
     shell = {
       greeter_sync.auto_sync = true;
       keyboard_layout.custom_labels.German = "de";
+      launcher.sort_by_usage = false;
       panel = {
         control_center_position = "auto";
         open_near_click_control_center = true;

@@ -34,6 +34,8 @@
     (python313.withPackages (ps: [
       ps.dbus-next
     ]))
+    ente-auth
+    bitwarden-cli
   ];
 
   # Fix Tuta not launching via Noctalia Launcher
