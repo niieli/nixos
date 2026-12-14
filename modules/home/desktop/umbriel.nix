@@ -1,12 +1,6 @@
 { ... }:
 
-{
-  systemd.user.targets.graphical-session = {
-    Unit = {
-      Wants = [ "plasma-kwallet-pam.service" ];
-    };
-  };
-  
+{ 
   programs.umbriel = {
     enable = true;
 
@@ -15,6 +9,7 @@
         autostart = [ 
           "noctalia"
           "tutanota-desktop --password-store=gnome-libsecret -a"
+          "/run/current-system/sw/libexec/pam_kwallet_init"
           ];
         show_cheatsheet = true;
       };

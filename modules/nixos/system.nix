@@ -77,6 +77,11 @@
 
   services.gvfs.enable = true;
 
+  security.pam.services.greetd.kwallet = {
+    enable = true;
+    forceRun = true;
+  };
+
   security.polkit.enablePkexecWrapper = true;
 
   programs.appimage = {
