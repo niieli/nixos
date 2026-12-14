@@ -376,6 +376,7 @@ let
       };
       bar_4.type = "icefish/phone-connect:bar";
       bar_5 = {
+        actions.left = "panel-open control-center media";
         display_mode = "lyrics";
         enable_scroll = false;
         type = "noctalia/lyrics:bar";
