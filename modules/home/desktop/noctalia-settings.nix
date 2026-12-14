@@ -303,18 +303,16 @@ let
       builtin = "Tokyo-Night";
       community_palette = "Oxocarbon";
       mode = "dark";
-      templates = {
-        builtin_ids = [ "kitty" "luciole" "umbriel" ];
-        community_ids = [
-          "discord"
-          "vscode"
-          "prismlauncher"
-          "steam"
-          "fastfetch"
-          "obs"
-          "thunderbird"
-        ];
-      };
+      templates.community_ids = [
+        "discord"
+        "zapfast"
+        "vscode"
+        "prismlauncher"
+        "steam"
+        "fastfetch"
+        "obs"
+        "thunderbird"
+      ];
       wallpaper_scheme = "soft";
     };
     wallpaper = {

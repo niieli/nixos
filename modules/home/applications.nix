@@ -12,7 +12,7 @@
     #vesktop
     spotify
     thunderbird
-    whatsapp-electron
+    zapfast
     tutanota-desktop
 
     # Office stuff
@@ -23,6 +23,8 @@
     kdePackages.kwallet
     kdePackages.kwalletmanager
     kdePackages.gwenview
+    kdePackages.kamoso
+    #kdePackages.partitionmanager #seems broken
 
     # IDEs
     clion
