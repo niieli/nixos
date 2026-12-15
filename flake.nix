@@ -18,16 +18,23 @@
     nixcord.url = "github:4evy/nixcord";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        inherit inputs;
-      };
+  outputs = { self, nixpkgs, ... }@inputs:
+    let        
+      mkHost = hostConfig: nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs;
+        };
 
-      modules = [
-        ./hosts/nixos/default.nix
-        inputs.home-manager.nixosModules.default
-      ];
+        modules = [
+          hostConfig
+          inputs.home-manager.nixosModules.default
+          ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        nixos = mkHost ./hosts/nixos/default.nix;
+        nixxer = mkHost ./hosts/nixxer/default.nix;
+        };
     };
-  };
 }

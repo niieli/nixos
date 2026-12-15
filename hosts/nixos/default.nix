@@ -8,28 +8,37 @@
       ../../modules/nixos/desktop.nix
       ../../modules/nixos/gaming.nix
       ../../modules/nixos/flatpak.nix
+      ../../modules/nixos/home-manager.nix
       inputs.umbriel.nixosModules.default
       inputs.nix-flatpak.nixosModules.nix-flatpak
     ];
 
+  # Hostname
+  networking.hostName = "nixos";
+
+  # Bootloader
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Bluetooth
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
   programs.umbriel.enable = true;
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-
-    backupFileExtension = "backup";
-
-    extraSpecialArgs = {
-      inherit inputs;
+  # Greeter Laptop-spezifische Einstellungen
+  services.displayManager.noctalia-greeter.settings = {
+    appearance.wallpapers."eDP-1" = {
+      blur = 0.5;
+      tint = 0.0;
     };
 
-    users.leon = import ../../home/leon/default.nix;
+    output = {
+      use_synced_settings = false;
+      scales = "eDP-1:1.000";
+      transforms = "eDP-1:normal";
+    };
   };
 
-  # If something happens ggs
-  nixpkgs.config.permittedInsecurePackages = [
-    "clion-2026.2.4.1"
-    "rider-2026.2.4"
-  ];
+  system.stateVersion = "26.05";
 }

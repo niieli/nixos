@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  # Bluetooth
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-
   # Firmware updates
   services.fwupd.enable = true;
 
@@ -33,11 +29,6 @@
           tint = 0.0;
         };
 
-        wallpapers."eDP-1" = {
-          blur = 0.5;
-          tint = 0.0;
-        };
-
         palette = {
           error = "#F7768E";
           hover = "#9ECE6A";
@@ -56,13 +47,6 @@
           surface_variant = "#24283B";
           tertiary = "#9ECE6A";
         };
-      };
-
-      # Bildschirm
-      output = {
-        use_synced_settings = false;
-        scales = "eDP-1:1.000";
-        transforms = "eDP-1:normal";
       };
 
       # Eingabe

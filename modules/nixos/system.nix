@@ -22,13 +22,7 @@
     ];
   };
 
-  # Bootloader
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  # Hostname
-  networking.hostName = "nixos";
 
   # Firmware
   hardware.enableAllFirmware = true;
@@ -105,5 +99,9 @@
 
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
 
-  system.stateVersion = "26.05";
+  # If something happens ggs
+  nixpkgs.config.permittedInsecurePackages = [
+    "clion-2026.2.4.1"
+    "rider-2026.2.4"
+  ];
 }
