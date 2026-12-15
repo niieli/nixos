@@ -20,6 +20,7 @@
         llvm-vs-code-extensions.vscode-clangd
         illixion.vscode-vibrancy-continued #Funktioniert irgendwie nicht :/
         saoudrizwan.claude-dev #Für Uni
+        tomoki1207.pdf
       ];
 
       userSettings = {

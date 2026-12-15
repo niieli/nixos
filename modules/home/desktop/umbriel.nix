@@ -1,4 +1,4 @@
-{ ... }:
+{ hostName, lib, ... }:
 
 { 
   programs.umbriel = {
@@ -20,6 +20,25 @@
       };
 
       input.keyboard.layout = "de";
+      output = lib.mkIf (hostName == "nixxer") {
+        "DP-2" = {
+          mode = "1920x1080@180";
+          position = [ 0 1080 ];
+          scale = 1.0;
+        };
+
+        "DP-3" = {
+          mode = "1920x1080@74.973";
+          position = [ 1920 1080 ];
+          scale = 1.0;
+        };
+
+        "HDMI-A-1" = {
+          mode = "1920x1080@74.973";
+          position = [ 960 0 ];
+          scale = 1.0;
+        };
+      };
 
       keybinds = {
         # Anwendungen
