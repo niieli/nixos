@@ -17,7 +17,7 @@
 
     shellAliases = {
       ll = "ls -lah";
-      update = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      update = "sudo nixos-rebuild switch --flake /etc/nixos#$(hostname)";
       cleanup = "nh clean all";
       update-flake = "cd /etc/nixos && nix flake update";
     };
