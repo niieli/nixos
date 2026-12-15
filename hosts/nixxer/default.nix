@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./hardware-configuration.nix
     ../../modules/nixos/system.nix
     ../../modules/nixos/desktop.nix
     ../../modules/nixos/gaming.nix
@@ -18,4 +19,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   programs.umbriel.enable = true;
+
+  system.stateVersion = "26.11";
 }
