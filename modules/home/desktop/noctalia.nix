@@ -1,15 +1,14 @@
 { pkgs, lib, hostName, ... }:
 
 let
-  noctaliaSettings = import ./noctalia-settings.nix {
+  # Vollständige Einstellungen aus Settings to Nix
+  exportedSettings = import (./noctalia + "/${hostName}-settings.nix") {
     inherit pkgs;
   };
-
-  hostSettings = import (./noctalia + "/${hostName}.nix") {};
 in
 {
   programs.noctalia = {
     enable = true;
-    settings = lib.recursiveUpdate noctaliaSettings.settings hostSettings;
+    settings = lib.recursiveUpdate exportedSettings.settings;
   };
 }

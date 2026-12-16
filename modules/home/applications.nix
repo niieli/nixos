@@ -1,28 +1,25 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, hostName, ... }:
 
 {
   programs.luciole.enable = true;
 
   services.kdeconnect.enable = true;
 
-  home.packages = with pkgs; [
-    # Internetz
+  home.packages = (with pkgs; [
+    # Internet
     librewolf
-    #discord
-    #vesktop
     spotify
     thunderbird
     zapfast
     tutanota-desktop
 
-    # Office stuff
+    # Office
     libreoffice
     mission-center
     kdePackages.kate
     kdePackages.dragon
     kdePackages.gwenview
     kdePackages.kamoso
-    #kdePackages.partitionmanager #seems broken
 
     # IDEs
     clion
@@ -36,7 +33,12 @@
     ]))
     ente-auth
     bitwarden-cli
-  ];
+  ])
+
+  # Nur nixxer
+  ++ lib.optionals (hostName == "nixxer") (with pkgs; [
+    deadlock-mod-manager
+  ]);
 
   # Fix Tuta not launching via Noctalia Launcher
   xdg.desktopEntries.tuta = {
