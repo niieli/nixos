@@ -24,7 +24,7 @@
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
-    let        
+    let
       mkHost = hostConfig: nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs;
