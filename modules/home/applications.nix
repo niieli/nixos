@@ -1,4 +1,4 @@
-{ config, pkgs, lib, hostName, ... }:
+{ inputs, pkgs, lib, hostName, ... }:
 
 {
   programs.luciole.enable = true;
@@ -33,6 +33,7 @@
     ]))
     ente-auth
     bitwarden-cli
+    inputs.helium-browser.packages."${pkgs.system}".helium
   ])
 
   # Nur nixxer
@@ -60,7 +61,7 @@
 
   programs.nixcord = {
     enable = true;
-    discord.enable = false;
+    discord.electron.enable = false;
     discord.phoenix = {
       enable = true;
       # sunbird = {
@@ -72,5 +73,4 @@
       # };
     };
   };
-
 }

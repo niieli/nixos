@@ -10,11 +10,66 @@
 { pkgs ? import <nixpkgs> { } }:
 let
   settings = {
+    accessibility.ui_scale = 0.9500000067055225;
+    audio.spectrum_frame_rate = 120;
     bar.left = {
-      radius = 50;
-      scale = 1.0000000074505806;
+      background_opacity = 0.3999999910593033;
+      capsule_group = [
+        {
+          accordion = true;
+          accordion_direction = "end";
+          border_width = 1.0;
+          enabled = true;
+          fill = "surface_container";
+          id = "g1";
+          members = [ "media" "bar" ];
+          opacity = 0.5;
+          padding = 6.0;
+        }
+        {
+          accordion = false;
+          accordion_direction = "end";
+          border_width = 1.0;
+          enabled = true;
+          fill = "surface_container";
+          id = "g2";
+          members = [ "tray" "volume" "notifications" ];
+          opacity = 0.4000000059604645;
+          padding = 6.0;
+        }
+      ];
+      capsule_thickness = 0.749999986961484;
+      center = [ "updates" "clock" "date" ];
+      end = [ "group:g1" "bar_2" "group:g2" ];
+      font_family = "DejaVu Sans";
+      font_weight = 400;
+      margin_edge = 4;
+      margin_ends = 24;
+      panel_overlap = 0;
+      radius = 20;
+      start = [ "launcher" "taskbar" ];
+      thickness = 32;
     };
+    calendar.enabled = true;
     config_version = 20;
+    control_center = {
+      calendar.show_week_numbers = true;
+      hidden_tabs = [ "monitor" "power" ];
+      shortcuts = [
+        {
+          type = "caffeine";
+        }
+        {
+          type = "nightlight";
+        }
+        {
+          type = "notification";
+        }
+        {
+          type = "dmopp/settings-to-nix:export";
+        }
+      ];
+    };
     idle = {
       behavior = {
         lock = {
@@ -35,7 +90,11 @@ let
       };
       behavior_order = [ "lock" "screen-off" "lock-and-suspend" ];
     };
-    lockscreen.wallpaper = "";
+    location.auto_locate = true;
+    lockscreen = {
+      transition = [ "diamond" "honeycomb" "stripes" ];
+      wallpaper = "";
+    };
     lockscreen_widgets = {
       enabled = true;
       grid = {
@@ -226,8 +285,15 @@ let
         "lockscreen-widget-0000000000000003"
       ];
     };
+    notification = {
+      background_opacity = 0.8499999810010195;
+      layer = "top";
+    };
     plugin_settings = {
-      "dmopp/nixos-updates".flake_dir = "/home/leon/etc/nixos";
+      "dmopp/nixos-updates" = {
+        flake_dir = "/home/leon/etc/nixos";
+        update_command = "update-flake && update";
+      };
       "dmopp/settings-to-nix".target_path = "/home/leon/etc/nixos/modules/home/desktop/noctalia/nixxer-settings.nix";
       "nightwatch75/todo".todo_folder = "/home/leon/etc/nixos/assets/Todos";
     };
@@ -247,16 +313,28 @@ let
     ];
     shell = {
       avatar_path = "/home/leon/etc/nixos/assets/Icons/John-Kafka-anime-anime-girls-2302260-wallhere.com.jpg";
-      font_family = "DejaVu Sans";
       greeter_sync.auto_sync = false;
+      panel = {
+        open_near_click_control_center = true;
+        transparency_mode = "glass";
+      };
       polkit_agent = true;
+      screen_time_enabled = true;
+      settings_window_translucent = true;
       telemetry_enabled = true;
+      umbriel_audio_provider_enabled = true;
+      window_switcher = {
+        mru = true;
+        style = "compact";
+      };
     };
     theme = {
+      builtin = "Tokyo-Night";
       mode = "dark";
       templates = {
         builtin_ids = [ "kitty" "luciole" "umbriel" ];
         community_ids = [
+          "chromium-based"
           "discord"
           "zapfast"
           "vscode"
@@ -278,8 +356,73 @@ let
           theme_mode = "dark";
         }
       ];
+      transition = [ "diamond" "honeycomb" "melt" "stripes" ];
     };
-    widget.launcher.custom_image = "/home/leon/etc/nixos/assets/Icons/nix_rainbow.png";
+    widget = {
+      audio_visualizer = {
+        bands = 38;
+        width = 345;
+      };
+      bar = {
+        actions.left = "panel-toggle control-center media";
+        display_mode = "lyrics";
+        type = "noctalia/lyrics:bar";
+      };
+      bar_2 = {
+        glyph = "brand-discord-filled";
+        hide_when_disconnected = true;
+        show_channel_name = false;
+        type = "raycursive/discord-voice:bar";
+      };
+      clock = {
+        actions.left = "panel-toggle control-center start";
+        anchor = true;
+        capsule = true;
+        capsule_opacity = 0.7000000000000001;
+        capsule_radius = "auto";
+      };
+      date = {
+        capsule = true;
+        capsule_opacity = 0.4;
+      };
+      launcher = {
+        custom_image = "/home/leon/etc/nixos/assets/Icons/nix_rainbow.png";
+        custom_image_colorize = true;
+      };
+      media = {
+        album_art_only = true;
+        art_size = 22;
+        hide_when_no_media = true;
+      };
+      network.show_label = false;
+      notifications = {
+        capsule = true;
+        capsule_opacity = 0.4;
+      };
+      taskbar = {
+        group_by_workspace = true;
+        hide_empty_workspaces = true;
+        icon_scale = 1.1;
+        inactive_opacity = 0.6;
+      };
+      tray = {
+        capsule = true;
+        capsule_opacity = 0.4;
+        drawer_background_opacity = 1.0;
+      };
+      updates = {
+        capsule = true;
+        capsule_opacity = 0.4;
+        hide_when_up_to_date = true;
+        highlight_color = "primary";
+        type = "dmopp/nixos-updates:updates";
+      };
+      volume.show_label = false;
+      workspaces = {
+        capsule = true;
+        capsule_opacity = 0.6;
+      };
+    };
   };
   settingsToml = (pkgs.formats.toml { }).generate "noctalia-settings.toml" settings;
 in
