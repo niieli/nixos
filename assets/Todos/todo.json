@@ -2,31 +2,6 @@
   "hideCompleted": false,
   "showCount": true,
   "sort": "priority",
-  "tasks": [
-    {
-      "done": false,
-      "id": 5,
-      "priority": "important",
-      "text": "AlPro Übung 9 Aufgaben machen"
-    },
-    {
-      "done": false,
-      "id": 4,
-      "priority": "medium",
-      "text": "AlPro Übung 6 vorbereiten"
-    },
-    {
-      "done": false,
-      "id": 1,
-      "priority": "important",
-      "text": "AlPro Übung 7 Aufgaben machen"
-    },
-    {
-      "done": false,
-      "id": 3,
-      "priority": "important",
-      "text": "AlPro Übung 8 Aufgaben machen"
-    }
-  ],
+  "tasks": {},
   "version": 2
 }
