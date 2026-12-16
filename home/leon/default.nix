@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -19,6 +19,15 @@
   home.homeDirectory = "/home/leon";
 
   home.stateVersion = "26.05";
+
+  home.pointerCursor = {
+      enable = true;
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
+      size = 24;
+
+      gtk.enable = true;
+    };
 
   programs.git = {
     enable = true;

@@ -71,9 +71,22 @@
 
   services.gvfs.enable = true;
 
-  security.pam.services.greetd.kwallet = {
+  security.pam.services.login.kwallet = {
     enable = true;
     forceRun = true;
+  };
+
+  systemd.user.services.pam-kwallet-init = {
+    description = "Unlock kwallet from pam credentials";
+    wantedBy = [ "graphical-session.target" ];
+    wants = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init";
+      Slice = "background.slice";
+      Restart = "no";
+    };
   };
 
   security.polkit.enablePkexecWrapper = true;
@@ -95,9 +108,11 @@
     nix-search-tv
     fzf
     polkit
+    kdePackages.breeze
+    bibata-cursors
   ];
 
-  xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
+  xdg.icons.fallbackCursorThemes = [ "Bibata-Modern-Ice" ];
 
   # If something happens ggs
   nixpkgs.config.permittedInsecurePackages = [

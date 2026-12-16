@@ -20,8 +20,6 @@
     mission-center
     kdePackages.kate
     kdePackages.dragon
-    kdePackages.kwallet
-    kdePackages.kwalletmanager
     kdePackages.gwenview
     kdePackages.kamoso
     #kdePackages.partitionmanager #seems broken
