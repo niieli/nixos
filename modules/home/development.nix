@@ -18,7 +18,6 @@
         jnoortheen.nix-ide
         pkief.material-icon-theme
         llvm-vs-code-extensions.vscode-clangd
-        illixion.vscode-vibrancy-continued #Funktioniert irgendwie nicht :/
         saoudrizwan.claude-dev #Für Uni
         tomoki1207.pdf
       ];
@@ -32,9 +31,6 @@
           "--background-index"
           "--clang-tidy"
         ];
-        "vscode_vibrancy.type" = "transparent";
-        "vscode_vibrancy.opacity" = 0.85; 
-        #"vscode_vibrancy.blur" = 0.5; Gibt es nicht
         "nix.enableLanguageServer" = true;
       };
     };

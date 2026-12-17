@@ -39,7 +39,7 @@ let
         }
       ];
       capsule_thickness = 0.749999986961484;
-      center = [ "updates" "clock" "date" ];
+      center = [ "updates" "clock" "date" "bar_3" ];
       end = [ "group:g1" "bar_2" "group:g2" ];
       font_family = "DejaVu Sans";
       font_weight = 400;
@@ -314,6 +314,7 @@ let
     shell = {
       avatar_path = "/home/leon/etc/nixos/assets/Icons/John-Kafka-anime-anime-girls-2302260-wallhere.com.jpg";
       greeter_sync.auto_sync = false;
+      launcher.pinned = [ "tuta" "thunderbird" ];
       panel = {
         open_near_click_control_center = true;
         transparency_mode = "glass";
@@ -334,7 +335,7 @@ let
       templates = {
         builtin_ids = [ "kitty" "luciole" "umbriel" ];
         community_ids = [
-          "chromium-based"
+          "ungoogled-chromium"
           "discord"
           "zapfast"
           "vscode"
@@ -373,6 +374,10 @@ let
         hide_when_disconnected = true;
         show_channel_name = false;
         type = "raycursive/discord-voice:bar";
+      };
+      bar_3 = {
+        capsule_opacity = 0.4;
+        type = "icefish/phone-connect:bar";
       };
       clock = {
         actions.left = "panel-toggle control-center start";

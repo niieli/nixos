@@ -19,6 +19,39 @@
         gap = 5;
       };
 
+      window_rule = [{
+          match.app_id = "^helium$";
+          opacity = 0.85;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+        }
+        {
+          match.app_id = "^com.discord.libdiscord$";
+          opacity = 0.8;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+          title_bar = "off";
+        }
+        {
+          match.app_id = "^thunderbird$";
+          opacity = 0.85;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+        }
+        {
+          match.app_id = "^steam$";
+          opacity = 0.85;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+        }
+        {
+          match.app_id = "^codium$";
+          opacity = 0.85;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+        }
+      ];
+
       input.keyboard.layout = "de";
       output = lib.mkIf (hostName == "nixxer") {
         "DP-2" = {

@@ -27,7 +27,9 @@
       size = 24;
 
       gtk.enable = true;
-    };
+  };
+
+  home.language.base = "de_DE.utf8";
 
   programs.git = {
     enable = true;
