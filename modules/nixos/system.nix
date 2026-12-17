@@ -110,6 +110,7 @@
     polkit
     kdePackages.breeze
     bibata-cursors
+    jetbrains-mono
   ];
 
   xdg.icons.fallbackCursorThemes = [ "Bibata-Modern-Ice" ];

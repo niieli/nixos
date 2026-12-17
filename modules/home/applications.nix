@@ -33,6 +33,7 @@
     ]))
     ente-auth
     bitwarden-cli
+    krita
     inputs.helium-browser.packages."${pkgs.system}".helium
   ])
 

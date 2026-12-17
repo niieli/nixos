@@ -16,31 +16,31 @@ let
       background_opacity = 0.3999999910593033;
       capsule_group = [
         {
-          accordion = true;
-          accordion_direction = "end";
-          border_width = 1.0;
-          enabled = true;
-          fill = "surface_container";
-          id = "g1";
-          members = [ "media" "bar" ];
-          opacity = 0.5;
-          padding = 6.0;
-        }
-        {
           accordion = false;
           accordion_direction = "end";
           border_width = 1.0;
           enabled = true;
           fill = "surface_container";
-          id = "g2";
-          members = [ "tray" "volume" "notifications" ];
+          id = "g1";
+          members = [ "bar_2" "tray" "output_volume" ];
           opacity = 0.4000000059604645;
+          padding = 6.0;
+        }
+        {
+          accordion = true;
+          accordion_direction = "end";
+          border_width = 1.0;
+          enabled = true;
+          fill = "surface_container";
+          id = "g2";
+          members = [ "media" "bar_5" ];
+          opacity = 0.44999998807907104;
           padding = 6.0;
         }
       ];
       capsule_thickness = 0.749999986961484;
-      center = [ "updates" "clock" "date" "bar_3" ];
-      end = [ "group:g1" "bar_2" "group:g2" ];
+      center = [ "bar_4" "updates" "clock" "date" "bar_3" ];
+      end = [ "group:g2" "group:g1" "notifications" ];
       font_family = "DejaVu Sans";
       font_weight = 400;
       margin_edge = 4;
@@ -310,6 +310,7 @@ let
       "3dprogramin/vscode"
       "yocraft/web-launcher"
       "dmopp/settings-to-nix"
+      "noctalia/umbriel-companion"
     ];
     shell = {
       avatar_path = "/home/leon/etc/nixos/assets/Icons/John-Kafka-anime-anime-girls-2302260-wallhere.com.jpg";
@@ -379,6 +380,15 @@ let
         capsule_opacity = 0.4;
         type = "icefish/phone-connect:bar";
       };
+      bar_4 = {
+        scroll_cycles_layout = false;
+        type = "noctalia/umbriel-companion:bar";
+      };
+      bar_5 = {
+        actions.left = "panel-toggle control-center media";
+        display_mode = "lyrics";
+        type = "noctalia/lyrics:bar";
+      };
       clock = {
         actions.left = "panel-toggle control-center start";
         anchor = true;
@@ -404,6 +414,7 @@ let
         capsule = true;
         capsule_opacity = 0.4;
       };
+      output_volume.show_label = false;
       taskbar = {
         group_by_workspace = true;
         hide_empty_workspaces = true;
