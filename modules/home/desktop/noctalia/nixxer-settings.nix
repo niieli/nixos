@@ -10,7 +10,6 @@
 { pkgs ? import <nixpkgs> { } }:
 let
   settings = {
-    accessibility.ui_scale = 0.9500000067055225;
     audio.spectrum_frame_rate = 120;
     bar.left = {
       background_opacity = 0.3999999910593033;
@@ -314,6 +313,7 @@ let
     ];
     shell = {
       avatar_path = "/home/leon/etc/nixos/assets/Icons/John-Kafka-anime-anime-girls-2302260-wallhere.com.jpg";
+      font_family = "JetBrains Mono Medium";
       greeter_sync.auto_sync = false;
       launcher.pinned = [ "tuta" "thunderbird" ];
       panel = {
@@ -322,6 +322,7 @@ let
       };
       polkit_agent = true;
       screen_time_enabled = true;
+      screenshot.directory = "/home/leon/Bilder/Screenshots";
       settings_window_translucent = true;
       telemetry_enabled = true;
       umbriel_audio_provider_enabled = true;
@@ -334,7 +335,7 @@ let
       builtin = "Tokyo-Night";
       mode = "dark";
       templates = {
-        builtin_ids = [ "kitty" "luciole" "umbriel" ];
+        builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "kitty" "luciole" "umbriel" ];
         community_ids = [
           "ungoogled-chromium"
           "discord"
@@ -429,7 +430,7 @@ let
       updates = {
         capsule = true;
         capsule_opacity = 0.4;
-        hide_when_up_to_date = true;
+        hide_when_up_to_date = false;
         highlight_color = "primary";
         type = "dmopp/nixos-updates:updates";
       };

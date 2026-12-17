@@ -14,6 +14,10 @@
         show_cheatsheet = true;
       };
 
+      environment = {
+        QT_QPA_PLATFORMTHEME = "qt6ct";
+      };
+
       layout = {
         mode = "scrolling";
         gap = 5;
@@ -46,6 +50,12 @@
         }
         {
           match.app_id = "^codium$";
+          opacity = 0.85;
+          blur = true;
+          blur_ignore_alpha = 0.7;
+        }
+        {
+          match.app_id = "^Spotify$";
           opacity = 0.85;
           blur = true;
           blur_ignore_alpha = 0.7;
@@ -153,6 +163,12 @@
           repeat = false;
         };
 
+        "Mod+asciicircum" = {
+          action = "spawn noctalia msg mic-mute";
+          allow_when_locked = true;
+          repeat = false;
+        };
+
         # Bildschirmhelligkeit
         "XF86MonBrightnessUp" = {
           action = "spawn noctalia msg brightness-up";
@@ -172,7 +188,6 @@
 
         "XF86AudioPrev" = "spawn noctalia msg media previous";
         "XF86AudioNext" = "spawn noctalia msg media next";
-
       };
     };
   };

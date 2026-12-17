@@ -35,6 +35,9 @@
     bitwarden-cli
     krita
     inputs.helium-browser.packages."${pkgs.system}".helium
+    adw-gtk3
+    nwg-look
+    qt6Packages.qt6ct
   ])
 
   # Nur nixxer
@@ -73,5 +76,18 @@
       #   config.plugins.my-plugin.enable = true;
       # };
     };
+  };
+
+  gtk = {
+    enable = true;
+
+    theme = {
+      name = "adw-gtk3";
+      package = pkgs.adw-gtk3;
+    };
+  };
+
+  home.sessionVariables = {
+    QT_QPA_PLATFORMTHEME = "qt6ct";
   };
 }

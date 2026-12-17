@@ -23,7 +23,7 @@
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  boot.loader.systemd-boot.configurationLimit = 10;
   # Firmware
   hardware.enableAllFirmware = true;
 
@@ -110,8 +110,17 @@
     polkit
     kdePackages.breeze
     bibata-cursors
-    jetbrains-mono
+    qtengine
   ];
+
+  fonts = {
+    packages = with pkgs; [ 
+      dejavu_fonts 
+      jetbrains-mono
+    ];
+    enableDefaultPackages = true;
+    fontconfig.useEmbeddedBitmaps = true;
+  };
 
   xdg.icons.fallbackCursorThemes = [ "Bibata-Modern-Ice" ];
 
