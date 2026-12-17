@@ -38,6 +38,8 @@
     adw-gtk3
     nwg-look
     qt6Packages.qt6ct
+    kdePackages.kiriki
+    kdePackages.kdiamond
   ])
 
   # Nur nixxer
