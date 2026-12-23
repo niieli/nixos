@@ -46,6 +46,7 @@
   # Nur nixxer
   ++ lib.optionals (hostName == "nixxer") (with pkgs; [
     deadlock-mod-manager
+    retroarch
   ]);
 
   # Fix Tuta not launching via Noctalia Launcher
